@@ -5,7 +5,7 @@ Your Claude usage limits in the Mac menu bar, so you don't have to open claude.a
 Leeway shows the same numbers as that page: the current 5-hour session and the weekly limit, each with its reset time. It also tells you when you're on pace to run out before a limit resets.
 
 <p align="center">
-  <img src="docs/screenshots/popover.png" width="380" alt="Leeway popover watching two accounts, Work and Personal: each shows its session and weekly limit with reset times, pace ticks and warnings such as Runs out around Sun 8:59 AM, above a 24-hour history chart">
+  <img src="docs/screenshots/popover.png" width="380" alt="Leeway popover watching two accounts, Work and Personal: each shows its session and weekly limit with reset times, pace ticks and warnings such as Runs out around Sun 9:16 AM, above a 24-hour history chart">
 </p>
 
 Runs on macOS 11 Big Sur and newer, on both Apple Silicon and Intel Macs (one universal app).
