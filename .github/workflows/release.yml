@@ -19,8 +19,9 @@ permissions:
 
 jobs:
   build:
-    # macOS 15 runners still build for Intel Macs. GitHub plans to retire them in fall 2027.
-    runs-on: macos-15
+    # macOS 26 has the newest Apple tools that still build for Intel Macs. An app built with
+    # them gets the current macOS look; one built with older tools keeps the older look.
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
 
@@ -68,6 +69,13 @@ jobs:
             export VERSION="0.0.0-dev"
           fi
           bash build.sh
+
+      - name: Show what was built
+        run: |
+          xcrun swiftc --version | head -n 1
+          echo "App:    $(lipo -archs build/Leeway.app/Contents/MacOS/Leeway)"
+          echo "Widget: $(lipo -archs build/Leeway.app/Contents/PlugIns/LeewayWidget.appex/Contents/MacOS/LeewayWidget)"
+          xcrun vtool -show-build -arch arm64 build/Leeway.app/Contents/MacOS/Leeway | grep -E "minos|sdk"
 
       - name: Check the signature
         if: env.SIGN_IDENTITY != ''

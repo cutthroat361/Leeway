@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 enum UsageColors {
@@ -300,17 +301,46 @@ struct WindowRow: View {
                     .foregroundColor(UsageColors.text(window.used))
             }
             UsageBar(value: window.used, marker: window.elapsedFraction(now: now))
-            HStack(alignment: .firstTextBaseline) {
-                Text(resetText)
-                    .foregroundColor(.secondary)
-                Spacer()
-                if let pace = pace {
-                    Text(PaceText.text(for: pace, now: now))
+            footer(pace: pace)
+                .font(.system(size: 11))
+        }
+    }
+
+    /// The reset time, with the pace beside it. A long warning such as "Runs out around
+    /// Sun 8:59 AM" goes on a line of its own, so the reset time never wraps.
+    @ViewBuilder private func footer(pace: Pace?) -> some View {
+        let reset = resetText
+        if let pace = pace {
+            let paceText = PaceText.text(for: pace, now: now)
+            if WindowRow.fitsOnOneLine(reset, paceText) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(reset)
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Text(paceText)
+                        .foregroundColor(PaceText.color(for: pace.level))
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(reset)
+                        .foregroundColor(.secondary)
+                    Text(paceText)
                         .foregroundColor(PaceText.color(for: pace.level))
                 }
             }
-            .font(.system(size: 11))
+        } else {
+            Text(reset)
+                .foregroundColor(.secondary)
         }
+    }
+
+    /// The popover is 340 points wide with 16 points of padding on each side.
+    private static let lineWidth: CGFloat = 340 - 32
+
+    private static func fitsOnOneLine(_ left: String, _ right: String) -> Bool {
+        let font = NSFont.systemFont(ofSize: 11)
+        let width = { (text: String) in (text as NSString).size(withAttributes: [.font: font]).width }
+        return width(left) + width(right) + 16 <= lineWidth
     }
 
     private var resetText: String {
