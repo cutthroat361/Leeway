@@ -27,15 +27,15 @@ Runs on macOS 11 Big Sur and newer, on both Apple Silicon and Intel Macs (one un
 
 | Account | Menu bar |
 | :---: | :---: |
-| <img src="docs/screenshots/account.png" width="400" alt="Settings, Account tab: choose Claude Code login, a claude.ai sign-in window or a pasted session key"> | <img src="docs/screenshots/menu-bar.png" width="400" alt="Settings, Menu bar tab: five display styles and color options"> |
+| <img src="docs/screenshots/account.png" width="400" alt="Settings, Account tab with two accounts, Work and Personal: each has its own name, sign-in method and organization"> | <img src="docs/screenshots/menu-bar.png" width="400" alt="Settings, Menu bar tab: show both accounts or one, five display styles, color options, and which accounts the widget shows"> |
 | **Alerts** | **General** |
-| <img src="docs/screenshots/alerts.png" width="400" alt="Settings, Alerts tab: notifications at 75%, 90%, at the limit, on pace and on session reset"> | <img src="docs/screenshots/general.png" width="400" alt="Settings, General tab: refresh interval, open at login and clear history"> |
+| <img src="docs/screenshots/alerts.png" width="400" alt="Settings, Alerts tab: notifications at 75%, 90%, at the limit, on pace and on session reset"> | <img src="docs/screenshots/general.png" width="400" alt="Settings, General tab: refresh interval, open at login, clear history and daily update checks"> |
 
 **Widget** (small and medium)
 
 <p align="center">
-  <img src="docs/screenshots/widget-small.png" width="214" alt="Small Leeway widget: session 0% used, starts on next use; weekly 4% used with a pace tick and reset time">
-  <img src="docs/screenshots/widget-medium.png" width="415" alt="Medium Leeway widget: session and weekly bars with reset times and pace, such as Plenty left">
+  <img src="docs/screenshots/widget-small.png" width="214" alt="Small Leeway widget showing Work and Personal, each with a session and weekly bar and its percent">
+  <img src="docs/screenshots/widget-medium.png" width="415" alt="Medium Leeway widget with Work and Personal side by side: session and weekly bars, pace ticks and reset times">
 </p>
 
 ## Install
