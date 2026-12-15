@@ -46,7 +46,7 @@ Runs on macOS 11 Big Sur and newer, on both Apple Silicon and Intel Macs (one un
 brew install --cask cutthroat361/tap/leeway
 ```
 
-Installing with the full name trusts only Leeway from [the tap](https://github.com/cutthroat361/homebrew-tap), so there's no separate `brew trust` step. Leeway then updates itself, so it doesn't need `brew upgrade`. Until Leeway is signed with an Apple Developer ID, macOS stops it the first time you open it: go to System Settings > Privacy & Security and click Open Anyway.
+Installing with the full name trusts only Leeway from [the tap](https://github.com/cutthroat361/homebrew-tap), so there's no separate `brew trust` step. Homebrew asks once whether to proceed with the trust change: answer `y`. Leeway then updates itself, so it doesn't need `brew upgrade`. Until Leeway is signed with an Apple Developer ID, macOS stops it the first time you open it: go to System Settings > Privacy & Security and click Open Anyway.
 
 ### Download
 
