@@ -40,6 +40,14 @@ Runs on macOS 11 Big Sur and newer, on both Apple Silicon and Intel Macs (one un
 
 ## Install
 
+### Homebrew
+
+```
+brew install --cask cutthroat361/tap/leeway
+```
+
+Installing with the full name trusts only Leeway from [the tap](https://github.com/cutthroat361/homebrew-tap), so there's no separate `brew trust` step. Leeway then updates itself, so it doesn't need `brew upgrade`. Until Leeway is signed with an Apple Developer ID, macOS stops it the first time you open it: go to System Settings > Privacy & Security and click Open Anyway.
+
 ### Download
 
 Get `Leeway-x.y.z.zip` from the [latest release](https://github.com/cutthroat361/Leeway/releases/latest), unzip it and move Leeway to Applications. It runs on Apple Silicon and Intel Macs.
@@ -100,7 +108,7 @@ The zip in `build/` is then ready to put on a website or a GitHub release.
 
 ### GitHub releases
 
-`.github/workflows/release.yml` builds the universal app on GitHub's Macs. Publish a release with a new tag such as `v1.4.1` and the zip is attached to it.
+`.github/workflows/release.yml` builds the universal app on GitHub's Macs. Publish a release with a new tag such as `v1.4.2` and the zip is attached to it.
 
 Releases are signed and notarized automatically once these five secrets are saved under the repository's Settings > Secrets and variables > Actions. Without them, releases are unsigned.
 
@@ -136,6 +144,10 @@ The certificate only lives in a temporary keychain during the build and is delet
 **Launch at login doesn't stick.** Make sure Leeway is in `/Applications`, then turn the option off and on again.
 
 **The numbers stopped updating after an Anthropic update.** Leeway reads an unofficial endpoint, the same one the claude.ai usage page uses. If its format changes, Leeway needs an update.
+
+### Reporting a problem
+
+In Leeway, open Settings > General and click **Report a problem…**. Leeway copies its diagnostics and opens a [bug report](https://github.com/cutthroat361/Leeway/issues/new?template=bug_report.yml) on GitHub; paste them into the Diagnostics box. They list Leeway's version, your Mac and macOS, your settings, each account's last refresh and error, and the field names of the last usage response. They never include your sign-in, email, account names or organization.
 
 ## Credits
 

@@ -1,0 +1,15 @@
+name: Idea or feature request
+description: Suggest something that would make Leeway better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Leeway to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: What are you trying to do, and what gets in the way today?

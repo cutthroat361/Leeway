@@ -87,9 +87,38 @@ enum UsageParser {
     static let utilizationKeys = ["utilization", "utilization_pct", "percent_used", "used_percent"]
     static let resetKeys = ["resets_at", "reset_at", "resetsAt", "reset_time"]
 
+    private static let shapeLock = NSLock()
+    private static var _lastResponseShape: String?
+
+    /// The field names of the last usage response, without any values, for diagnostics.
+    /// When Anthropic changes the response, this shows what it looks like now.
+    static var lastResponseShape: String? {
+        shapeLock.lock(); defer { shapeLock.unlock() }
+        return _lastResponseShape
+    }
+
+    private static func recordShape(_ root: Any?) {
+        let shape: String
+        if let dict = root as? [String: Any] {
+            shape = dict.keys.sorted().map { key in
+                if let inner = dict[key] as? [String: Any] {
+                    return key + "{" + inner.keys.sorted().joined(separator: ",") + "}"
+                }
+                if let list = dict[key] as? [Any] { return key + "[\(list.count)]" }
+                return key
+            }.joined(separator: " ")
+        } else if root == nil {
+            shape = "not JSON"
+        } else {
+            shape = "JSON, but not an object"
+        }
+        shapeLock.lock(); _lastResponseShape = shape; shapeLock.unlock()
+    }
+
     static func parse(_ data: Data) throws -> [UsageWindow] {
-        guard let root = try? JSONSerialization.jsonObject(with: data),
-              let dict = root as? [String: Any] else {
+        let root = try? JSONSerialization.jsonObject(with: data)
+        recordShape(root)
+        guard let dict = root as? [String: Any] else {
             throw UsageError.badResponse("The usage data came back in a format Leeway doesn't understand.")
         }
 
@@ -237,6 +266,12 @@ enum TextFormat {
         if defaults.bool(forKey: "AppleICUForce24HourTime") { return .twentyFour }
         if defaults.bool(forKey: "AppleICUForce12HourTime") { return .twelve }
         return .regionDefault
+    }
+
+    /// Whether times show as "20:00" rather than "8:00 PM".
+    static var uses24HourClock: Bool {
+        let afternoon = Calendar.current.date(bySettingHour: 13, minute: 0, second: 0, of: Date()) ?? Date()
+        return time(afternoon).contains("13")
     }
 
     /// "8:00 PM" or "20:00", following System Settings.

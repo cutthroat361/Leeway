@@ -522,6 +522,11 @@ struct GeneralTab: View {
         get { _loginNote.wrappedValue }
         nonmutating set { _loginNote.wrappedValue = newValue }
     }
+    private let _diagnosticsNote = State<String>(initialValue: "")
+    private var diagnosticsNote: String {
+        get { _diagnosticsNote.wrappedValue }
+        nonmutating set { _diagnosticsNote.wrappedValue = newValue }
+    }
 
     static func label(forMinutes minutes: Int) -> String {
         minutes == 1 ? "1 minute" : "\(minutes) minutes"
@@ -559,6 +564,10 @@ struct GeneralTab: View {
 
             Divider()
 
+            problemSection
+
+            Divider()
+
             VStack(alignment: .leading, spacing: 6) {
                 Text("About Leeway")
                     .font(.system(size: 12, weight: .semibold))
@@ -568,6 +577,41 @@ struct GeneralTab: View {
             .font(.system(size: 11))
             .foregroundColor(.secondary)
             .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Copies the diagnostics, and optionally opens a bug report on GitHub to paste them into.
+    private var problemSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                Button("Report a problem…") {
+                    Diagnostics.copy(model: model, settings: settings)
+                    NSWorkspace.shared.open(Diagnostics.newIssueURL)
+                    showDiagnosticsNote("Diagnostics copied. Paste them into the bug report on GitHub.")
+                }
+                .help("Copies the diagnostics and opens a bug report on GitHub")
+                Button("Copy diagnostics") {
+                    Diagnostics.copy(model: model, settings: settings)
+                    showDiagnosticsNote("Copied to the clipboard.")
+                }
+                if !diagnosticsNote.isEmpty {
+                    Text(diagnosticsNote)
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Text("The diagnostics list Leeway's version, your Mac and macOS, your settings and each account's last refresh and error. They never include your sign-in, email, account names or organization.")
+                .font(.system(size: 11))
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func showDiagnosticsNote(_ text: String) {
+        diagnosticsNote = text
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6) {
+            if diagnosticsNote == text { diagnosticsNote = "" }
         }
     }
 
